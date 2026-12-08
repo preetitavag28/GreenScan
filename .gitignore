@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.vscode/
+uploads/*
+Leaf dataset/
+python-3.11.exe
+Identification of plant by using Leaf Image/

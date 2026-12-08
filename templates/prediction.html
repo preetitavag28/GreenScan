@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenScan - Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='output.css')}}">
+</head>
+<body>
+    <div class="form">
+        <div class="form-1">
+            <div class="form-2">
+                <h1>Prediction <br> of <br> Plant / Leaf species</h1>
+                
+                <p><strong>Predicted Label:</strong> {{ prediction }}</p>
+
+                <h3>Top Predictions:</h3>
+                <ul>
+                  {% for label, prob in top_preds %}
+                    <li>{{ label }} — {{ (prob*100)|round(2) }}%</li>
+                  {% endfor %}
+                </ul>
+
+                <h2>Plant Descriptions:</h2>
+                <div class="actions">
+                    <strong>Action:</strong> {{ plant_description.Action }}<br>
+                    <strong>Ayurvedic name:</strong> {{ plant_description.Ayurvedic_names }}<br>
+                    <strong>Dosage:</strong> {{ plant_description.Dosage }}<br>
+                    <strong>Family:</strong> {{ plant_description.Family }}<br>
+                    <strong>Habitat:</strong> {{ plant_description.Habitat }}<br>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

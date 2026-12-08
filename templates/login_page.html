@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GreenScan - Login</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Open+Sans"
+      rel="stylesheet"
+    />
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='login_page.css')}}"
+    />
+  </head>
+  <body>
+    <div class="box-form">
+      <div class="left">
+        <div class="overlay">
+          <h2>GreenScan</h2>
+          <p style="text-align: center">Where Technology Meets Botany.</p>
+          <div class="img">
+            <img src="/static/Animation - 1697688835239.gif" />
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <h5>Login</h5>
+        <form action="/home" id="form">
+          <div class="inputs">
+            <input type="text" placeholder="Email" id="email" required />
+            <br />
+            <input
+              type="password"
+              placeholder="Password"
+              id="password"
+              required
+            />
+          </div>
+          <br /><br />
+          <div class="forget-password">
+            <a href="{{ url_for('forgot') }}">Forgot password?</a>
+          </div>
+          <br /><br />
+          <p>
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Create your account</a> it takes just 2
+            minutes
+          </p>
+          <br />
+          <input
+            type="submit"
+            id="submit"
+            style="
+              float: right;
+              color: #fff;
+              font-size: 16px;
+              padding: 12px 35px;
+              border-radius: 50px;
+              display: inline-block;
+              border: 0;
+              outline: 0;
+              box-shadow: 0px 4px 20px 0px #49c628a6;
+              background-image: linear-gradient(
+                135deg,
+                #70f570 10%,
+                #49c628 100%
+              );
+            "
+            value="Login"
+          />
+        </form>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-analytics.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+    } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      child,
+    } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-I7NpO7ki4qw4QEapAJfefs1rM0HiJ-0",
+      authDomain: "greenscan-c0f03.firebaseapp.com",
+      databaseURL:  "https://greenscan-c0f03-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "greenscan-c0f03",
+      storageBucket: "greenscan-c0f03.firebasestorage.app",
+      messagingSenderId: "607148908892",
+      appId: "1:607148908892:web:66301da75320dd1520e199",
+      measurementId: "G-7EG73W16H0",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+
+    const auth = getAuth();
+    const database = getDatabase(app);
+
+    const loginForm = document.getElementById("form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      firebase
+        .auth()
+        .signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          alert("Login successful!");
+
+          window.location.href = "{{ url_for('home') }}";
+        })
+        .catch((error) => {
+          alert("Error: " + error.message);
+        });
+    });
+  </script>
+</html>
