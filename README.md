@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="greenscan-banner.png" width="100%" alt="GreenScan - AI Powered Plant Identification"/>
+</p>
 # 🌿 GreenScan – Plant Identification Using Leaf Images
 
 GreenScan is a deep-learning-based plant identification application that analyzes leaf images to identify plant species. It uses Python, Flask, and TensorFlow/Keras to provide an image-based plant identification experience through a web interface.
